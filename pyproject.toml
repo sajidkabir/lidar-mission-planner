@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lidar-mission-planner"
+version = "0.1.0"
+description = "Airborne LiDAR mission planning in Python: swath geometry, pulse density, USGS 3DEP quality checks, flight lines, and export"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sajid Kabir Saji" }]
+requires-python = ">=3.10"
+keywords = ["lidar", "uav", "drone", "mission-planning", "survey", "photogrammetry", "3dep", "point-density", "aviation"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Homepage = "https://github.com/sajidkabir/lidar-mission-planner"
+Repository = "https://github.com/sajidkabir/lidar-mission-planner"
+Issues = "https://github.com/sajidkabir/lidar-mission-planner/issues"
+Changelog = "https://github.com/sajidkabir/lidar-mission-planner/blob/main/CHANGELOG.md"
+
+[project.scripts]
+lidar-plan = "lidar_mission_planner.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lidar_mission_planner"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
